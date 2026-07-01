@@ -1,0 +1,48 @@
+@model Portfolio.ViewModels.ExperienceViewModel
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fw-bold">Experience</h1>
+        <p class="page-subtitle text-muted">@Model.PageDescription</p>
+    </div>
+</section>
+
+<section class="section-padding pt-0">
+    <div class="container">
+        <div class="timeline">
+            @foreach (var item in Model.Items)
+            {
+                <article class="timeline-item card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                            <div>
+                                <h2 class="h5 fw-bold mb-1">@item.Title</h2>
+                                <p class="text-primary fw-medium mb-0">@item.Company</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge period-badge">@item.Period</span>
+                                <p class="text-muted small mb-0 mt-1">
+                                    <i class="bi bi-geo-alt me-1" aria-hidden="true"></i>@item.Location
+                                </p>
+                            </div>
+                        </div>
+                        <p class="text-muted mb-3">@item.Description</p>
+                        <h3 class="h6 fw-bold mb-2">Key Achievements</h3>
+                        <ul class="text-muted mb-3">
+                            @foreach (var achievement in item.Achievements)
+                            {
+                                <li>@achievement</li>
+                            }
+                        </ul>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var tech in item.Technologies)
+                            {
+                                <span class="badge tech-badge">@tech</span>
+                            }
+                        </div>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>

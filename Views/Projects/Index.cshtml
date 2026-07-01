@@ -1,0 +1,54 @@
+@model Portfolio.ViewModels.ProjectsViewModel
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fw-bold">Projects</h1>
+        <p class="page-subtitle text-muted">@Model.PageDescription</p>
+    </div>
+</section>
+
+<section class="section-padding pt-0">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var project in Model.Projects)
+            {
+                <div class="col-md-6 col-lg-6">
+                    <article class="project-card card border-0 shadow-sm h-100">
+                        <div class="project-image-wrapper">
+                            <img src="@project.ImageUrl"
+                                 alt="@project.Name screenshot placeholder"
+                                 class="project-image w-100"
+                                 loading="lazy"
+                                 width="600"
+                                 height="340" />
+                        </div>
+                        <div class="card-body p-4">
+                            <h2 class="h5 fw-bold mb-2">@project.Name</h2>
+                            <p class="text-muted mb-3">@project.Description</p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                @foreach (var tech in project.Technologies)
+                                {
+                                    <span class="badge tech-badge">@tech</span>
+                                }
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                @if (!string.IsNullOrEmpty(project.LiveUrl))
+                                {
+                                    <a href="@project.LiveUrl" class="btn btn-sm btn-primary" target="_blank" rel="noopener noreferrer">
+                                        <i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>Live Demo
+                                    </a>
+                                }
+                                @if (!string.IsNullOrEmpty(project.SourceUrl))
+                                {
+                                    <a href="@project.SourceUrl" class="btn btn-sm btn-outline-primary" target="_blank" rel="noopener noreferrer">
+                                        <i class="bi bi-github me-1" aria-hidden="true"></i>Source
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    </div>
+</section>

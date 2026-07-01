@@ -1,0 +1,46 @@
+@model Portfolio.ViewModels.SkillsViewModel
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fw-bold">Skills</h1>
+        <p class="page-subtitle text-muted">@Model.PageDescription</p>
+    </div>
+</section>
+
+<section class="section-padding pt-0">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var category in Model.Categories)
+            {
+                <div class="col-md-6 col-lg-6">
+                    <div class="skill-category-card card border-0 shadow-sm h-100">
+                        <div class="card-body p-4 p-lg-5">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <span class="category-icon">
+                                    <i class="bi @category.Icon" aria-hidden="true"></i>
+                                </span>
+                                <h2 class="h5 fw-bold mb-0">@category.Name</h2>
+                            </div>
+                            @foreach (var skill in category.Skills)
+                            {
+                                <div class="skill-item mb-3">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="fw-medium">@skill.Name</span>
+                                        <span class="text-muted small">@skill.Proficiency%</span>
+                                    </div>
+                                    <div class="progress skill-progress" role="progressbar"
+                                         aria-valuenow="@skill.Proficiency"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100"
+                                         aria-label="@skill.Name proficiency">
+                                        <div class="progress-bar" style="width: @skill.Proficiency%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>

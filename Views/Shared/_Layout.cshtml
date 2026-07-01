@@ -1,0 +1,50 @@
+﻿@using Portfolio.ViewModels
+@{
+    var layout = ViewData["Layout"] as LayoutViewModel ?? new LayoutViewModel
+    {
+        SiteName = "Portfolio",
+        Seo = new SeoMetaViewModel { Title = "Portfolio" }
+    };
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@layout.Seo.Title</title>
+    <meta name="description" content="@layout.Seo.Description" />
+    <meta name="keywords" content="@layout.Seo.Keywords" />
+    <link rel="canonical" href="@layout.Seo.CanonicalUrl" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="@layout.Seo.Title" />
+    <meta property="og:description" content="@layout.Seo.Description" />
+    <meta property="og:url" content="@layout.Seo.CanonicalUrl" />
+    <meta property="og:image" content="@layout.Seo.OgImage" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@layout.Seo.Title" />
+    <meta name="twitter:description" content="@layout.Seo.Description" />
+
+    <link rel="icon" type="image/svg+xml" href="~/icons/favicon.svg" />
+    <link rel="apple-touch-icon" href="~/icons/favicon.svg" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+    @await Html.PartialAsync("_Navbar", layout)
+
+    <main role="main" class="flex-grow-1">
+        @RenderBody()
+    </main>
+
+    @await Html.PartialAsync("_Footer", layout)
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

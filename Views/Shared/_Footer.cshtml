@@ -1,0 +1,33 @@
+@using Portfolio.ViewModels
+@model LayoutViewModel
+
+<footer class="site-footer mt-auto">
+    <div class="container py-4 py-lg-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-4 text-center text-lg-start">
+                <p class="mb-0 text-muted small">
+                    &copy; @Model.CopyrightYear @Model.SiteName. All rights reserved.
+                </p>
+            </div>
+            <div class="col-lg-8">
+                <ul class="footer-links list-unstyled d-flex flex-wrap justify-content-center justify-content-lg-end gap-3 mb-0">
+                    <li>
+                        <a href="mailto:@Model.Email" class="footer-link">
+                            <i class="bi bi-envelope me-1" aria-hidden="true"></i>@Model.Email
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Model.GitHubUrl" class="footer-link" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-github me-1" aria-hidden="true"></i>GitHub
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Model.LinkedInUrl" class="footer-link" target="_blank" rel="noopener noreferrer">
+                            <i class="bi bi-linkedin me-1" aria-hidden="true"></i>LinkedIn
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>

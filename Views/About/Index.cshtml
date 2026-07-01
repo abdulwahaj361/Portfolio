@@ -1,0 +1,59 @@
+@model Portfolio.ViewModels.AboutViewModel
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fw-bold">About Me</h1>
+        <p class="page-subtitle text-muted">Get to know my background and what drives my work.</p>
+    </div>
+</section>
+
+<section class="section-padding pt-0">
+    <div class="container">
+        <div class="row g-5 align-items-start">
+            <div class="col-lg-4">
+                <div class="profile-card card border-0 shadow-sm overflow-hidden">
+                    <div class="profile-image-wrapper">
+                        <img src="@Model.ProfileImageUrl"
+                             alt="Profile photo placeholder"
+                             class="profile-image w-100"
+                             loading="lazy"
+                             width="400"
+                             height="400" />
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-unstyled mb-0">
+                            @foreach (var fact in Model.Facts)
+                            {
+                                <li class="d-flex align-items-center gap-3 mb-3">
+                                    <span class="fact-icon">
+                                        <i class="bi @fact.Icon" aria-hidden="true"></i>
+                                    </span>
+                                    <div>
+                                        <small class="text-muted d-block">@fact.Label</small>
+                                        <span class="fw-medium">@fact.Value</span>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="content-card card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <h2 class="h4 fw-bold mb-4">Who I Am</h2>
+                        <p class="text-muted mb-4">@Model.Introduction</p>
+
+                        <h3 class="h5 fw-bold mb-3">Interests</h3>
+                        <div class="d-flex flex-wrap gap-2">
+                            @foreach (var interest in Model.Interests)
+                            {
+                                <span class="badge interest-badge">@interest</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

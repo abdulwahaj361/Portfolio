@@ -1,0 +1,11 @@
+@model Portfolio.ViewModels.PageSectionHeaderViewModel
+
+<section class="page-header">
+    <div class="container">
+        <h1 class="page-title fw-bold">@Model.Title</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.Subtitle))
+        {
+            <p class="page-subtitle text-muted mb-0">@Model.Subtitle</p>
+        }
+    </div>
+</section>

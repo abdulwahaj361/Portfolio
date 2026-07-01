@@ -1,0 +1,19 @@
+## Build artifacts
+bin/
+obj/
+
+## IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Logs
+*.log
+
+## User secrets
+appsettings.*.local.json
